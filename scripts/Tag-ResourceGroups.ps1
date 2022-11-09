@@ -9,10 +9,9 @@ $updateDate = get-date -Format "yyyy-MM-dd HH:mm:ss K"
 $tags = @{
     "applicationName"    = "Shared - Infrastructure";
     "environment"        = $env;
-    "owner"              = "Roy Hill Data Platforms Team";
+    "owner"              = "[REPLACE-ME]";
     "criticality"        = "Tier2";
     "costCenter"         = "Data Platforms";
-    "contactEmail"       = "rh.technology.infrastructure.systems.serverstorage@royhill.com.au";
     "dataClassification" = "Standard";
     "CreatedDate"        = $updateDate
 }

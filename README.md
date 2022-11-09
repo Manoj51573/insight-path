@@ -1,8 +1,12 @@
 # Introduction
 
-Describe the integration and reference documentation at [wiki.royhill.com.au](https://wiki.royhill.com.au)
+The Azure Integration Pattern Template provides a repository template for developing integration patterns. Development is accelerated by providing folder structure, pipelines and references Bicep modules.
+
+The solution relies on Bicep modules from the [Azure Integration Accelerator (github.com)](https://github.com/Insight-Services-APAC/azure-integration-accelerator). See the `.pipelines` folder on how to publish the Bicep modules
 
 ## Getting Started
+
+Before using for a client, configuration of variables that reflect the client's environment is required. Search this repo for `[REPLACE-ME]` for items to configure.
 
 ## Folder Structure
 
@@ -29,7 +33,7 @@ The integration infrastructure is defined using [Bicep](https://learn.microsoft.
 
 Bicep Modules are leveraged To provide repeatable patterns and simplify integration definitions. Pattern Modules are stored in an Azure Container Registry to ensure that all workflows have access to the same Modules.
 
-Connectivity to remote Bicep registries is configured within the (bicepconfig.json)[bicepconfig.json] file. More information on Module configuration is available at [Add module settings in the Bicep config file](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-config-modules)
+Connectivity to remote Bicep registries is configured within the [bicepconfig.json](bicepconfig.json) file. More information on Module configuration is available at [Add module settings in the Bicep config file](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-config-modules)
 
 ## Build and Test
 

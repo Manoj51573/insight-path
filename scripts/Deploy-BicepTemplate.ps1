@@ -12,10 +12,9 @@ if (-Not $resourceGroup) {
     $tags = @{
         "applicationName"    = "Shared - Infrastructure";
         "environment"        = $EnvironmentAbbreviation;
-        "owner"              = "Roy Hill Data Platforms Team";
+        "owner"              = "[REPLACE-ME]";
         "criticality"        = "Tier2";
         "costCenter"         = "Data Platforms";
-        "contactEmail"       = "rh.technology.infrastructure.systems.serverstorage@royhill.com.au";
         "dataClassification" = "Sensitive";
         "CreatedDate"        = $updateDate
     }
