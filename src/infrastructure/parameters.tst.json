@@ -1,0 +1,25 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "env": {
+            "value": "tst"
+        },
+        "logicAppSettings": {
+            "value": [
+                {
+                    "name":"AmplaPassword",
+                    "value": "@Microsoft.KeyVault(VaultName=akv-syd-ais-tst-01;SecretName=id10008-Ampla-Password)"
+                },
+                {
+                    "name": "AzureTableConnectionString",                    
+                    "value": "@Microsoft.KeyVault(VaultName=akv-syd-ais-tst-01;SecretName=AzureTableConnectionString)"
+                },
+                {
+                    "name": "ServiceBusConnectionString",                    
+                    "value": "@Microsoft.KeyVault(VaultName=akv-syd-ais-tst-01;SecretName=ServiceBusConnectionString)"
+                } 
+            ]            
+        }
+    }
+}

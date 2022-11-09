@@ -1,0 +1,37 @@
+[
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "DSO",
+        "AllowedElements": "Density,Moisture,F+6_3mm,F-0_15mm"
+    },
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "MINE FINES",
+        "AllowedElements": "Moisture,Density,F+6_3mm,F-0_15mm"
+    },
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "MINE FINES DEAD",
+        "AllowedElements": "Moisture,Density,F+6_3mm,F-0_15mm"
+    },
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "MINE LUMP",
+        "AllowedElements": "DI,Moisture,Density,L+31_5mm,L-6_3mm"
+    },
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "MINE LUMP DEAD",
+        "AllowedElements": "Moisture,Density,F+6_3mm,F-0_15mm"
+    },
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "RAIL",
+        "AllowedElements": "DI,Moisture,Density,L+31_5mm,L-6_3mm,F+6_3mm,F-0_15mm"
+    },
+    {
+        "PartitionKey": "AmplaMines",
+        "RowKey": "TAILINGS",
+        "AllowedElements": ""
+    }
+]

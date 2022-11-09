@@ -1,0 +1,136 @@
+parameters:
+  - name: parameterPath
+    default:
+  - name: serviceConnection
+  - name: resourceGroup
+  - name: environmentName
+  - name: stageName
+  - name: workspaceRoot
+  - name: deploymentPool
+  - name: condition
+    default: true
+  - name: dependsOn
+    default:
+  - name: functionAppName
+    default: 
+  - name: logicAppName
+    default: 
+  - name: postDeployScriptPath
+    type: string
+    default:
+  - name: postDeployScriptArguments
+    type: object
+    default:
+
+stages:
+  - stage: ${{ parameters.stageName }}
+    displayName: ${{ parameters.environmentName }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: ${{ parameters.condition }}
+    jobs:
+      
+    - job: partner
+      displayName: Partner Management
+      pool:
+        vmImage: 'ubuntu-latest'
+      steps:
+      - task: AzureCLI@2
+        displayName: Partner Management AZ CLI
+        inputs:
+          azureSubscription: ${{ parameters.serviceConnection }}
+          scriptType: pscore
+          scriptPath: '${{ parameters.workspaceRoot }}/scripts/Add-PartnerManagement.ps1'
+
+    - deployment: arm_deploy
+      displayName: ARM Template Deploy
+      pool: ${{ parameters.deploymentPool }}
+      # dependsOn: partner
+      environment: ${{ parameters.environmentName }}
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+            - checkout: self 
+            - task: PowerShell@2
+              displayName: Diagnosticts
+              inputs:
+                targetType: inline
+                script: |
+                  echo $env:path
+                  echo $home
+                  where.exe bicep
+                  bicep --version
+                  az bicep version
+            - download: current
+              displayName: Bicep Download
+              artifact: Bicep
+            - task: AzurePowerShell@5
+              displayName: AZ Deployment
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                pwsh: false
+                ScriptType: 'FilePath'
+                ScriptPath: '${{ parameters.workspaceRoot }}/scripts/Deploy-BicepTemplate.ps1'
+                ScriptArguments:
+                  -ResourceGroupName "${{ parameters.resourceGroup }}" `
+                  -Location 'australiaeast' `
+                  -TemplateFile "$(Pipeline.Workspace)/Bicep/main.json" `
+                  -TemplateParameterFile "${{ parameters.parameterPath }}" `
+                  -EnvironmentAbbreviation "${{ parameters.stageName }}"
+                azurePowerShellVersion: 'LatestVersion'
+
+    - deployment: code_deploy
+      displayName: Code Deploy
+      dependsOn: arm_deploy
+      condition: succeeded()
+      variables:
+        deployFunctionApp: ${{ ne(parameters.functionAppName, '') }}
+        deployLogicApp: ${{ ne(parameters.logicAppName, '') }}
+      pool: ${{ parameters.deploymentPool }}
+      environment: ${{ parameters.environmentName }}
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+
+            - download: current
+              condition: ${{ variables.deployLogicApp }}
+              displayName: Logic App Download
+              artifact: LogicApp
+
+            - task: AzureFunctionApp@1
+              displayName: 'Deploy logic app workflows'
+              condition: ${{ variables.deployLogicApp }}
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                resourceGroupName: ${{ parameters.resourceGroup }}
+                deployToSlotOrASE: true
+                slotName: production
+                appType: 'functionApp'
+                appName: ${{ parameters.logicAppName }}
+                package: "$(Pipeline.Workspace)/LogicApp/build$(Build.BuildId).zip"
+                deploymentMethod: 'zipDeploy'
+
+            - task: AzureFunctionApp@1
+              displayName: 'Deploy Function App'
+              condition: ${{ variables.deployFunctionApp }}
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                resourceGroupName: ${{ parameters.resourceGroup }}
+                deployToSlotOrASE: true
+                slotName: production
+                appType: 'functionApp'
+                appName: ${{ parameters.functionAppName }}
+                package: "$(Pipeline.Workspace)/FunctionApp/build$(Build.BuildId).zip"
+                deploymentMethod: 'zipDeploy'
+            - checkout: self 
+            - task: AzurePowerShell@5
+              condition: ${{ ne(parameters.postDeployScriptPath, '') }}
+              displayName: 'Post Deploy'
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                pwsh: false
+                ScriptType: 'FilePath'
+                ScriptPath: '${{ parameters.postDeployScriptPath }}'
+                ScriptArguments: ${{ parameters.postDeployScriptArguments }}
+                azurePowerShellVersion: 'LatestVersion'

@@ -1,0 +1,55 @@
+parameters:
+  - name: templateName
+    default: main.bicep
+  - name: templatePath
+  - name: serviceConnection
+  - name: stageName
+    default: 'integration_build'
+  - name: functionAppBuildPath
+    default:
+  - name: logicAppBuildPath
+    default:
+
+stages:
+  - stage: ${{ parameters.stageName }}
+    displayName: Integration Build
+    variables:
+      buildFunctionApps: ${{ ne(parameters.functionAppBuildPath, '') }}
+      buildLogicApps: ${{ ne(parameters.logicAppBuildPath, '') }}
+    jobs:
+
+      - job: bicep_build
+        displayName: Bicep Build
+        variables:
+          bicepTemplatePath: ${{ parameters.templatePath}}/${{ parameters.templateName}}
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+        - task: AzureCLI@2
+          displayName: AZ CLI Bicep Build
+          inputs:
+            azureSubscription: ${{ parameters.serviceConnection }}
+            scriptType: 'pscore'
+            scriptLocation: 'inlineScript'
+            inlineScript: |
+              az bicep restore --file $(bicepTemplatePath) --force
+              az bicep build --file $(bicepTemplatePath) --outfile $(Build.SourcesDirectory)/main.json
+        - publish: $(Build.SourcesDirectory)/main.json
+          artifact: Bicep
+
+      - job: logic_app_build
+        displayName: Logic App Build
+        condition: ${{ variables.buildLogicApps }}
+        pool:
+            vmImage: 'ubuntu-latest'
+        steps:
+        - task: ArchiveFiles@2
+          displayName: Archive
+          inputs:
+            rootFolderOrFile: "${{ parameters.logicAppBuildPath }}"
+            includeRootFolder: false
+            archiveFile: "$(Build.SourcesDirectory)/build$(Build.BuildId).zip"
+        - publish: "$(Build.SourcesDirectory)/build$(Build.BuildId).zip"
+          displayName: Artifact Publish
+          artifact: LogicApp
+

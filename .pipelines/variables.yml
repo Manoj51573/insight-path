@@ -1,0 +1,10 @@
+variables:
+  devResourceGroup: 'arg-syd-ais-dev-id10008'
+  devStorageAccount: 'stasydaisdev02'
+  devSharedResourceGroup: 'arg-syd-ais-dev-shared'
+  testResourceGroup: 'arg-syd-ais-tst-id10008'
+  testStorageAccount: 'stasydaistst02'
+  testSharedResourceGroup: 'arg-syd-ais-tst-shared'
+  prodResourceGroup: 'arg-syd-ais-prd-id10008'
+  prodStorageAccount: 'stasydaisprd02'
+  prodSharedResourceGroup: 'arg-syd-ais-prd-shared'
