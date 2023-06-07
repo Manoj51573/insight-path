@@ -8,18 +8,18 @@
   "moduleAliases": {
     "br": {
       "ModuleRegistry": {
-        "registry": "[REPLACE-ME].azurecr.io"
+        "registry": "<replace me>.azurecr.io"
       },
       "CoreModules": {
-        "registry": "[REPLACE-ME].azurecr.io",
+        "registry": "<replace me>.azurecr.io",
         "modulePath": "bicep/modules/core"
       },
       "IntegrationModules": {
-        "registry": "[REPLACE-ME].azurecr.io",
+        "registry": "<replace me>.azurecr.io",
         "modulePath": "bicep/modules/integration"
       },
       "MicrosoftModules": {
-        "registry": "[REPLACE-ME].azurecr.io",
+        "registry": "<replace me>.azurecr.io",
         "modulePath": "bicep/modules/microsoft"
       }
     }

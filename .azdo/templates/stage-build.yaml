@@ -52,4 +52,33 @@ stages:
         - publish: "$(Build.SourcesDirectory)/build$(Build.BuildId).zip"
           displayName: Artifact Publish
           artifact: LogicApp
+      
+      - job: function_app_build
+        displayName: Function App Build
+        condition: ${{ variables.buildFunctionApps }}
+        pool:
+            vmImage: 'ubuntu-latest'
+        steps:
+        - script: |
+            dotnet restore
+            dotnet build --configuration Release
+          workingDirectory: '${{ parameters.functionAppBuildPath }}'
+        - task: DotNetCoreCLI@2
+          inputs:
+            command: publish
+            arguments: '--configuration Release --output publish_output'
+            projects: '${{ parameters.functionAppBuildPath }}/*.csproj'
+            publishWebProjects: false
+            modifyOutputPath: false
+            zipAfterPublish: false
+        - task: ArchiveFiles@2
+          displayName: "Archive files"
+          inputs:
+            rootFolderOrFile: "$(System.DefaultWorkingDirectory)/publish_output"
+            includeRootFolder: false
+            archiveFile: "$(System.DefaultWorkingDirectory)/build$(Build.BuildId).zip"
+        - task: PublishBuildArtifacts@1
+          inputs:
+            PathtoPublish: '$(System.DefaultWorkingDirectory)/build$(Build.BuildId).zip'
+            artifactName: FunctionApp
 

@@ -1,0 +1,77 @@
+pr: none
+trigger:
+  branches:
+    include:
+      - main
+      - feature/*
+
+variables:
+- template: variables.yaml
+- name: integrationSuffix
+  value: '<integration-suffix>'
+- name: integrationPath
+  value: $(Build.SourcesDirectory)/src/<integration-suffix>
+
+stages:
+  - template: templates/stage-build.yaml
+    parameters:
+      stageName: 'integration_build'
+      templatePath: $(integrationPath)/infrastructure
+      serviceConnection: ${{ variables.devServiceConnection }}
+      logicAppBuildPath: $(integrationPath)/workflow/
+
+  - template: templates/stage-deploy.yaml
+    parameters:
+      parameterPath: $(infraPath)\parameters.dev.json
+      dependsOn: 'integration_build'
+      condition: succeeded()
+      deploymentPool: ${{ variables.devAgentPool }}
+      workspaceRoot: $(Build.SourcesDirectory)
+      serviceConnection: ${{ variables.devServiceConnection }}
+      stageName: dev
+      environmentName: Development
+      resourceGroup: 'arg-syd-ais-dev-$(integrationSuffix)'
+      logicAppName: 'lap-syd-ais-dev-$(integrationSuffix)'
+      functionAppName: 'fun-syd-ais-dev-$(integrationSuffix)'
+  
+  - template: templates/stage-deploy.yaml
+    parameters:
+      parameterPath: $(infraPath)\parameters.uat.json
+      dependsOn: 'dev'
+      condition: succeeded()
+      deploymentPool: ${{ variables.uatAgentPool }}
+      workspaceRoot: $(Build.SourcesDirectory)
+      serviceConnection: ${{ variables.uatServiceConnection }}
+      stageName: uat
+      environmentName: UserAcceptanceTesting
+      resourceGroup: 'arg-syd-ais-uat-$(integrationSuffix)'
+      logicAppName: 'lap-syd-ais-uat-$(integrationSuffix)'
+      functionAppName: 'fun-syd-ais-uat-$(integrationSuffix)'
+  
+  - template: templates/stage-deploy.yaml
+    parameters:
+      parameterPath: $(infraPath)\parameters.trn.json
+      dependsOn: 'uat'
+      condition: succeeded()
+      deploymentPool: ${{ variables.trnAgentPool }}
+      workspaceRoot: $(Build.SourcesDirectory)
+      serviceConnection: ${{ variables.trnServiceConnection }}
+      stageName: trn
+      environmentName: Training
+      resourceGroup: 'arg-syd-ais-trn-$(integrationSuffix)'
+      logicAppName: 'lap-syd-ais-trn-$(integrationSuffix)'
+      functionAppName: 'fun-syd-ais-trn-$(integrationSuffix)'
+      
+  - template: templates/stage-deploy.yaml
+    parameters:
+      parameterPath: $(infraPath)\parameters.prd.json
+      dependsOn: 'trn'
+      condition: succeeded()
+      deploymentPool: ${{ variables.prdAgentPool }}
+      workspaceRoot: $(Build.SourcesDirectory)
+      serviceConnection: ${{ variables.prdServiceConnection }}
+      stageName: prd
+      environmentName: Production
+      resourceGroup: 'arg-syd-ais-prd-$(integrationSuffix)'
+      logicAppName: 'lap-syd-ais-prd-$(integrationSuffix)'
+      functionAppName: 'fun-syd-ais-prd-$(integrationSuffix)'
