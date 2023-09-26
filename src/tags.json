@@ -1,0 +1,9 @@
+{
+    "defaultTags": {
+        "applicationName": "Insight Path",
+        "owner": "Integration Team",
+        "contactEmail": "dul.wimalatissa@insight.com",
+        "costCenter": "Apps & Integration",
+        "criticality": "Tier2"
+    }
+}

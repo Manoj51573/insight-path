@@ -12,30 +12,11 @@ parameters:
 
 stages:
   - stage: ${{ parameters.stageName }}
-    displayName: Integration Build
+    displayName: Build Integration Codebases
     variables:
       buildFunctionApps: ${{ ne(parameters.functionAppBuildPath, '') }}
       buildLogicApps: ${{ ne(parameters.logicAppBuildPath, '') }}
     jobs:
-
-      - job: bicep_build
-        displayName: Bicep Build
-        variables:
-          bicepTemplatePath: ${{ parameters.templatePath}}/${{ parameters.templateName}}
-        pool:
-          vmImage: 'ubuntu-latest'
-        steps:
-        - task: AzureCLI@2
-          displayName: AZ CLI Bicep Build
-          inputs:
-            azureSubscription: ${{ parameters.serviceConnection }}
-            scriptType: 'pscore'
-            scriptLocation: 'inlineScript'
-            inlineScript: |
-              az bicep restore --file $(bicepTemplatePath) --force
-              az bicep build --file $(bicepTemplatePath) --outfile $(Build.SourcesDirectory)/main.json
-        - publish: $(Build.SourcesDirectory)/main.json
-          artifact: Bicep
 
       - job: logic_app_build
         displayName: Logic App Build
@@ -44,7 +25,7 @@ stages:
             vmImage: 'ubuntu-latest'
         steps:
         - task: ArchiveFiles@2
-          displayName: Archive
+          displayName: Upload Logic App Code Artifact
           inputs:
             rootFolderOrFile: "${{ parameters.logicAppBuildPath }}"
             includeRootFolder: false
@@ -72,7 +53,7 @@ stages:
             modifyOutputPath: false
             zipAfterPublish: false
         - task: ArchiveFiles@2
-          displayName: "Archive files"
+          displayName: Upload Function App Code Artifact
           inputs:
             rootFolderOrFile: "$(System.DefaultWorkingDirectory)/publish_output"
             includeRootFolder: false
@@ -81,4 +62,3 @@ stages:
           inputs:
             PathtoPublish: '$(System.DefaultWorkingDirectory)/build$(Build.BuildId).zip'
             artifactName: FunctionApp
-

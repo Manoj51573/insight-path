@@ -1,7 +1,0 @@
-variables:
-  devServiceConnection: sp-sub-dfes-ais-dev-01
-  uatServiceConnection: sp-sub-dfes-ais-tst-01
-  prnServiceConnection: sp-sub-dfes-ais-prd-01
-  devAgentPool: ais-dev-pool
-  uatAgentPool: ais-tst-pool
-  prdAgentPool: ais-prd-pool

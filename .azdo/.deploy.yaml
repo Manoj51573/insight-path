@@ -6,7 +6,9 @@ trigger:
       - feature/*
 
 variables:
-- template: variables.yaml
+- template: vars/naming-scheme.yaml
+- template: vars/service-connections.yaml
+- template: vars/agent-pools.yaml
 - name: integrationSuffix
   value: '<integration-suffix>'
 - name: integrationPath
@@ -30,6 +32,7 @@ stages:
       serviceConnection: ${{ variables.devServiceConnection }}
       stageName: dev
       environmentName: Development
+      jobTimeOutMinutes: 20
       resourceGroup: 'arg-syd-ais-dev-$(integrationSuffix)'
       logicAppName: 'lap-syd-ais-dev-$(integrationSuffix)'
       functionAppName: 'fun-syd-ais-dev-$(integrationSuffix)'
@@ -42,36 +45,24 @@ stages:
       deploymentPool: ${{ variables.uatAgentPool }}
       workspaceRoot: $(Build.SourcesDirectory)
       serviceConnection: ${{ variables.uatServiceConnection }}
-      stageName: uat
-      environmentName: UserAcceptanceTesting
+      stageName: tst
+      jobTimeOutMinutes: 20
+      environmentName: Test
       resourceGroup: 'arg-syd-ais-uat-$(integrationSuffix)'
       logicAppName: 'lap-syd-ais-uat-$(integrationSuffix)'
       functionAppName: 'fun-syd-ais-uat-$(integrationSuffix)'
-  
-  - template: templates/stage-deploy.yaml
-    parameters:
-      parameterPath: $(infraPath)\parameters.trn.json
-      dependsOn: 'uat'
-      condition: succeeded()
-      deploymentPool: ${{ variables.trnAgentPool }}
-      workspaceRoot: $(Build.SourcesDirectory)
-      serviceConnection: ${{ variables.trnServiceConnection }}
-      stageName: trn
-      environmentName: Training
-      resourceGroup: 'arg-syd-ais-trn-$(integrationSuffix)'
-      logicAppName: 'lap-syd-ais-trn-$(integrationSuffix)'
-      functionAppName: 'fun-syd-ais-trn-$(integrationSuffix)'
-      
+
   - template: templates/stage-deploy.yaml
     parameters:
       parameterPath: $(infraPath)\parameters.prd.json
-      dependsOn: 'trn'
+      dependsOn: 'tst'
       condition: succeeded()
       deploymentPool: ${{ variables.prdAgentPool }}
       workspaceRoot: $(Build.SourcesDirectory)
       serviceConnection: ${{ variables.prdServiceConnection }}
       stageName: prd
       environmentName: Production
+      jobTimeOutMinutes: 20
       resourceGroup: 'arg-syd-ais-prd-$(integrationSuffix)'
       logicAppName: 'lap-syd-ais-prd-$(integrationSuffix)'
       functionAppName: 'fun-syd-ais-prd-$(integrationSuffix)'

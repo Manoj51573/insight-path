@@ -1,8 +1,17 @@
 # Introduction
 
-The Azure Integration Pattern Template provides a repository template for developing integration patterns. Development is accelerated by providing folder structure, pipelines and references Bicep modules.
+The Insight Integration Pattern Template provides a template for developing integration solutions that can be deployed to an Azure Integration Services environment that has been deployed using Insight Path. 
 
-The solution relies on Bicep modules from the [Azure Integration Accelerator (github.com)](https://github.com/Insight-Services-APAC/azure-integration-accelerator). See the `.azdo` folder on how to publish the Bicep modules
+Integrations built using the Pattern Template rely on two Bicep modules that are configured and deployed with Insight Path - [pattern.bicep](https://github.com/Insight-Services-APAC/azure-integration-landing-zone/blob/main/src/modules/Insight/Integration/pattern.bicep) and [landingZone.bicep](https://github.com/Insight-Services-APAC/azure-integration-landing-zone/blob/main/src/modules/Insight/Integration/landingZone.bicep). These two modules are deployed to a Bicep Registry hosted on an Azure Container Registry in the customer's environment.
+
+Development is accelerated by providing a suggested folder structure, sample Azure Pipelines and reference Bicep modules.
+
+## Building an Integration
+
+Check out the [getting started guide](docs/getting-started.md) for how to build Integrations.
+
+## Deploying an Integration
+
 
 ## Folder Structure
 
@@ -16,6 +25,7 @@ Files & Folder | Description
 `src/<integration-suffix>/function` | Contains Function App workflow definitions
 [`bicepconfig.json`](bicepconfig.json) | Bicep Registry configuration. Required to retrieve modules from Azure Container Registry. Ensure you have authenticated with AZ CLI and have ACR Pull over the registry
 
+
 ## Infrastructure
 
 The integration infrastructure is defined using [Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep).
@@ -24,7 +34,20 @@ Bicep Modules are leveraged To provide repeatable patterns and simplify integrat
 
 Connectivity to remote Bicep registries is configured within the [bicepconfig.json](bicepconfig.json) file. More information on Module configuration is available at [Add module settings in the Bicep config file](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-config-modules)
 
-You will need `AcrPull` on the Azure Container Registry to locally work with the `landingZone` and `pattern` modules.
+You will need need an active Azure Login session with a user that holds `AcrPull` permissions on the Azure Container Registry in order to work locally with the `landingZone` and `pattern` modules.
+
+### Validate Bicep
+
+[PSRule](https://microsoft.github.io/PSRule/v2/) is included in this repository. [Install the PowerShell tools](https://microsoft.github.io/PSRule/v2/install-instructions/#installing-powershell) locally on your workstation and then you can validate any Bicep changes / edits you make.
+
+For example, here's how to validate the Sandbox test deployment Bicep. You must be in the root folder of the repository.
+
+```PowerShell
+Assert-PSRule -Format File -Path './.ps-rule/' -InputPath ./src/sandbox-test/infrastructure/main.sbx.bicepparam -Outcome Fail, Error;
+```
+
+> Note: your Bicep may return validation warnings / errors. Review warnings closely before proceeding to commit to source control and publishing to customer environments. 
+
 
 ### Integration Modules
 

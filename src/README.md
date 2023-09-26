@@ -13,3 +13,6 @@ This folder is the root for integration source files including Bicep (IaC), Logi
 4. Import the `/.azdo/<IntegrationName-ID00XX>.yaml` into Azure DevOps Pipelines
    1. Move to the integration folder and rename with the integration suffix
    2. Approve service connections
+5. Open the `function` or `workflow` folder in VSCode and develop your solution.
+6. When ready to deploy, extract configuration from `local.settings.json` and populate the bicepparam file(s) accordingly.
+7. Check-in your code and run the pipeline to deploy to your target environments.

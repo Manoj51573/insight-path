@@ -1,0 +1,6 @@
+variables:
+  regionAbbreviation: syd
+  regionLongName: australiaeast
+  resoureGroupPrefix: arg-syd-ip
+  logicAppNamePrefix: lap-syd-ip
+  functionAppNamePrefix: fun-syd-ip
