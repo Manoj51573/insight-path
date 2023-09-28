@@ -12,14 +12,14 @@ $ErrorActionPreference = 'Stop'
 
 Install-Module -Name AzTable
 
-$tableName = "AmplaValueMap"
+$tableName = "SampleValueMap"
 
 $table = Get-AzTableTable `
     -TableName $tableName `
     -storageAccountName $storageAccountName `
     -resourceGroup $storageResourceGroupName
 
-$rows = Get-Content .\ValueMap.json | ConvertFrom-Json
+$rows = Get-Content .\value-map.json | ConvertFrom-Json
 
 foreach($r in $rows) {
     $existing = Get-AzTableRow -table $table -partitionKey $r.partitionKey -rowKey $r.rowKey
