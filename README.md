@@ -12,19 +12,19 @@ Check out the [getting started guide](docs/getting-started.md) for how to build 
 
 ## Deploying an Integration
 
-
 ## Folder Structure
 
 Files & Folder | Description
 --- | ---
 `.azdo` | Defines Azure DevOps Pipelines (yaml). These definitions need to be manually imported into ADO
-[.azdo/.deploy.yaml](/.azdo/.deploy.yaml) | Pipeline template. Copy for each new integration
+`.github` | Defines GitHub Pipelines (yml). These pipelines automatically appear into GitHub Actions
+[.azdo/.deploy.yaml](/.azdo/.deploy.yaml) | For Azure DevOps - Pipeline template. Copy for each new integration
+[.azdo/.deploy.yaml](/.github/release.yml) | For GitHub Actions - Pipeline template. Copy for each new integration
 `src` | Contains solution assets including infrastructure, functions and workflows
 `src/<integration-suffix>/infrastructure` | Infrastructure as code in Bicep. Should include a `main.bicep` and parameter files
 `src/<integration-suffix>/workflow` | Contains Logic App workflow definitions
 `src/<integration-suffix>/function` | Contains Function App workflow definitions
 [`bicepconfig.json`](bicepconfig.json) | Bicep Registry configuration. Required to retrieve modules from Azure Container Registry. Ensure you have authenticated with AZ CLI and have ACR Pull over the registry
-
 
 ## Infrastructure
 
@@ -38,7 +38,7 @@ You will need need an active Azure Login session with a user that holds `AcrPull
 
 ### Validate Bicep
 
-[PSRule](https://microsoft.github.io/PSRule/v2/) is included in this repository. [Install the PowerShell tools](https://microsoft.github.io/PSRule/v2/install-instructions/#installing-powershell) locally on your workstation and then you can validate any Bicep changes / edits you make.
+[PSRule](https://microsoft.github.io/PSRule/v2/) is included in this repository. [Install the PowerShell tools](https://microsoft.github.io/PSRule/v2/install-instructions/#installing-powershell) locally on your workstation and then you can validate any Bicep changes/edits you make.
 
 For example, here's how to validate the Sandbox test deployment Bicep. You must be in the root folder of the repository.
 
@@ -47,7 +47,6 @@ Assert-PSRule -Format File -Path './.ps-rule/' -InputPath ./src/sandbox-test/inf
 ```
 
 > Note: your Bicep may return validation warnings / errors. Review warnings closely before proceeding to commit to source control and publishing to customer environments. 
-
 
 ### Integration Modules
 
