@@ -21,7 +21,7 @@ if (-Not $resourceGroup) {
     New-AzResourceGroup -Name $ResourceGroupName -Location $Location -Tag $tags
 }
 
-$DeploymentName = (([io.path]::GetFileNameWithoutExtension($TemplateFile)) + '-' + ((Get-Date).ToUniversalTime()).ToString('MMdd-HHmm'))
+$DeploymentName = (([io.path]::GetFileNameWithoutExtension($TemplateFile)) + '-' + ((Get-Date).ToUniversalTime()).ToString('MMdd-HHmm-ss-ff'))
 
 # az deployment group create -n $DeploymentName -g $ResourceGroupName --template-file $TemplateFile --parameters $TemplateParameterFile
 
