@@ -1,6 +1,6 @@
 # Introduction
 
-The Insight Integration Pattern Template provides a template for developing integration solutions that can be deployed to an Azure Integration Services environment that has been deployed using Insight Path. 
+The Insight Integration Pattern Template provides a template for developing integration solutions that can be deployed to an Azure Integration Services environment that has been deployed using Insight Path.
 
 Integrations built using the Pattern Template rely on two Bicep modules that are configured and deployed with Insight Path - [pattern.bicep](https://github.com/Insight-Services-APAC/azure-integration-landing-zone/blob/main/src/modules/Insight/Integration/pattern.bicep) and [landingZone.bicep](https://github.com/Insight-Services-APAC/azure-integration-landing-zone/blob/main/src/modules/Insight/Integration/landingZone.bicep). These two modules are deployed to a Bicep Registry hosted on an Azure Container Registry in the customer's environment.
 
@@ -19,7 +19,7 @@ Files & Folder | Description
 `.azdo` | Defines Azure DevOps Pipelines (yaml). These definitions need to be manually imported into ADO
 `.github` | Defines GitHub Pipelines (yml). These pipelines automatically appear into GitHub Actions
 [.azdo/.deploy.yaml](/.azdo/.deploy.yaml) | For Azure DevOps - Pipeline template. Copy for each new integration
-[.azdo/.deploy.yaml](/.github/release.yml) | For GitHub Actions - Pipeline template. Copy for each new integration
+[.github/workflows/deploy.yml](/.github/workflows/deploy.yml.yml) | For GitHub Actions - Pipeline template. Copy for each new integration
 `src` | Contains solution assets including infrastructure, functions and workflows
 `src/<integration-suffix>/infrastructure` | Infrastructure as code in Bicep. Should include a `main.bicep` and parameter files
 `src/<integration-suffix>/workflow` | Contains Logic App workflow definitions
@@ -38,7 +38,7 @@ You will need need an active Azure Login session with a user that holds `AcrPull
 
 ### Validate Bicep
 
-[PSRule](https://microsoft.github.io/PSRule/v2/) is included in this repository. [Install the PowerShell tools](https://microsoft.github.io/PSRule/v2/install-instructions/#installing-powershell) locally on your workstation and then you can validate any Bicep changes/edits you make.
+[PSRule](https://microsoft.github.io/PSRule/v2/) is included in this repository. [Install the PowerShell tools](https://microsoft.github.io/PSRule/v2/install-instructions/#installing-powershell) locally on your workstation and then you can validate any Bicep changes / edits you make.
 
 For example, here's how to validate the Sandbox test deployment Bicep. You must be in the root folder of the repository.
 
@@ -49,10 +49,6 @@ Assert-PSRule -Format File -Path './.ps-rule/' -InputPath ./src/sandbox-test/inf
 > Note: your Bicep may return validation warnings / errors. Review warnings closely before proceeding to commit to source control and publishing to customer environments. 
 
 ### Integration Modules
-
-## Build and Test
-
-Build and test is executed in Azure DevOps. See the pipeline definition [.pipeline/deploy.yaml](.pipeline/deploy.yaml)
 
 ## Contribute
 
