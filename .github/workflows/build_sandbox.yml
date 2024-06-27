@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
         
       - name: Check for changes in paths src/${{env.integration_name_folder}}/x
-        uses: dorny/paths-filter@v2
+        uses: dorny/paths-filter@v3
         id: filter
         with:
           base: ${{ github.ref }}
