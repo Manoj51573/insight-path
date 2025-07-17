@@ -92,7 +92,8 @@ stages:
       variables:
         deployFunctionApp: ${{ ne(parameters.functionAppName, '') }}
         deployLogicApp: ${{ ne(parameters.logicAppName, '') }}
-      pool: ${{ parameters.deploymentPool }}
+      pool:
+            vmImage: 'ubuntu-latest'
       environment: ${{ parameters.environmentName }}
       timeoutInMinutes:  ${{ parameters.jobTimeOutMinutes }} 
       cancelTimeoutInMinutes: ${{ parameters.cancelTimeOut }}
