@@ -46,15 +46,13 @@ param functionAppSettings array = []
 
 
 
-@description('Name of the Function App')
-param functionAppName string = 'my-func-app'
-@description('Location for all resources')
 param location string = resourceGroup().location
-// 🔹 1. Storage Account (required for Function App)
+param functionAppName string = 'my-avm-func'
+// Storage Account
 module storage 'br/public:avm/res/storage/storageaccount:0.4.2' = {
- name: 'storageAccount'
+ name: 'storage'
  params: {
-   name: uniqueString(resourceGroup().id, functionAppName)
+   name: toLower(uniqueString(resourceGroup().id, functionAppName))
    location: location
    sku: {
      name: 'Standard_LRS'
@@ -62,19 +60,17 @@ module storage 'br/public:avm/res/storage/storageaccount:0.4.2' = {
    kind: 'StorageV2'
  }
 }
-// 🔹 2. App Service Plan (Y1 = Consumption Plan)
+// App Service Plan (Consumption Y1)
 module appServicePlan 'br/public:avm/res/web/serverfarm:0.4.1' = {
  name: 'functionPlan'
  params: {
    name: '${functionAppName}-plan'
    location: location
-   sku: {
-     name: 'Y1'
-     capicity: 0
-   }
+   skuName: 'Y1'
+   skuCapacity: 0
  }
 }
-// 🔹 3. Function App
+// Function App
 module functionApp 'br/public:avm/res/web/sites/functionapp:0.4.2' = {
  name: 'functionApp'
  params: {
@@ -85,12 +81,12 @@ module functionApp 'br/public:avm/res/web/sites/functionapp:0.4.2' = {
    storageAccountResourceGroup: resourceGroup().name
    kind: 'functionapp'
    siteConfig: {
-     linuxFxVersion: 'DOTNET|8.0'
+     runtimeStack: 'dotnet'
+     runtimeVersion: '6'
+     ftpsState: 'Disabled'
    }
  }
 }
-
-
 
 
 
