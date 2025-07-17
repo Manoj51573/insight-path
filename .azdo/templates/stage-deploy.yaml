@@ -61,7 +61,8 @@ stages:
       displayName: Deploy Azure Resources
       dependsOn: resourceGroup
       condition: succeeded()
-      pool: ${{ parameters.deploymentPool }}
+      pool:
+            vmImage: 'ubuntu-latest'
       environment: ${{ parameters.environmentName }}
       timeoutInMinutes:  ${{ parameters.jobTimeOutMinutes }} 
       cancelTimeoutInMinutes: ${{ parameters.cancelTimeOut }}
