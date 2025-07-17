@@ -23,22 +23,22 @@ stages:
       logicAppBuildPath: $(integrationPath)/workflow/
       functionAppBuildPath: $(integrationPath)/function/
 
-  # - template: templates/stage-deploy.yaml
-  #   parameters:
-  #     templatePath: $(integrationPath)/infrastructure/main.bicep
-  #     parameterPath: $(integrationPath)/infrastructure/main.sbx.bicepparam
-  #     dependsOn: 'integration_build'
-  #     condition: succeeded()
-  #     deploymentPool: ${{ variables.sbxAgentPool }}
-  #     workspaceRoot: $(Build.SourcesDirectory)
-  #     serviceConnection: ${{ variables.sbxServiceConnection }}
-  #     stageName: sbx
-  #     environmentName: Sandbox
-  #     environmentAbbreviation: sbx
-  #     jobTimeOutMinutes: 20
-  #     region: ${{ variables.regionLongName }}
-  #     resourceGroup: '$(resoureGroupPrefix)-sbx-$(integrationSuffix)'
-  #     logicAppName: '$(logicAppNamePrefix)-sbx-$(integrationSuffix)'
-  #     functionAppName: '$(functionAppNamePrefix)-sbx-$(integrationSuffix)'
-  #     postDeployScriptPath: $(integrationPath)/scripts/
-  #     postDeployScriptFile: 'post-deploy.sh'
+  - template: templates/stage-deploy.yaml
+    parameters:
+      templatePath: $(integrationPath)/infrastructure/main.bicep
+      parameterPath: $(integrationPath)/infrastructure/main.dev.bicepparam
+      dependsOn: 'integration_build'
+      condition: succeeded()
+      deploymentPool: ${{ variables.sbxAgentPool }}
+      workspaceRoot: $(Build.SourcesDirectory)
+      serviceConnection: ${{ variables.sbxServiceConnection }}
+      stageName: sbx
+      environmentName: Sandbox
+      environmentAbbreviation: sbx
+      jobTimeOutMinutes: 20
+      region: ${{ variables.regionLongName }}
+      resourceGroup: '$(resoureGroupPrefix)-sbx-$(integrationSuffix)'
+      logicAppName: '$(logicAppNamePrefix)-sbx-$(integrationSuffix)'
+      functionAppName: '$(functionAppNamePrefix)-sbx-$(integrationSuffix)'
+      postDeployScriptPath: $(integrationPath)/scripts/
+      postDeployScriptFile: 'post-deploy.sh'
