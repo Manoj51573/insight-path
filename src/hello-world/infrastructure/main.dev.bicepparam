@@ -9,21 +9,26 @@ param integrationSuffix = 'hello-world'
 
 param functionAppSettings = [
   {
-    name: 'APP_ENVIRONMENT_NAME'
-    value: 'ase-ae-ais-dev-01.appserviceenvironment.net'
+    name: 'FUNCTIONS_WORKER_RUNTIME'
+    value: 'dotnet-isolated'
+  }
+
+  {
+    name: 'WEBSITE_RUN_FROM_PACKAGE'
+    value: '1'
   }
   // {
   //   name: 'APIM_GATEWAY_NAME'
   //   value: 'apim-ae-ais-dev-nnpbak.azure-api.net'
   // }
-  {
-    name: 'STORAGE_ACCOUNT_DATA_NAME'
-    value: 'staeaisdevdatannpbak'
-  }
-  {
-    name: 'STORAGE_ACCOUNT_TEL_NAME'
-    value: 'staeaisdevlogsnnpbak'
-  }
+  // {
+  //   name: 'STORAGE_ACCOUNT_DATA_NAME'
+  //   value: 'staeaisdevdatannpbak'
+  // }
+  // {
+  //   name: 'STORAGE_ACCOUNT_TEL_NAME'
+  //   value: 'staeaisdevlogsnnpbak'
+  // }
   // {
   //   name: 'KEY_VAULT_APIM_NAME'
   //   value: 'kv-ae-ais-dev-apim'

@@ -12,7 +12,7 @@ variables:
 - name: integrationSuffix
   value: 'int01'
 - name: integrationPath
-  value: $(Build.SourcesDirectory)/src/sandbox-test
+  value: $(Build.SourcesDirectory)/src/hello-world
 
 stages:
   - template: templates/stage-build.yaml

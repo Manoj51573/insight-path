@@ -1,5 +1,7 @@
 variables:
-  sbxAgentPool: 'Insight Path Sandbox'
+  # sbxAgentPool: 'Insight Path Sandbox'
+  sbxAgentPool: 'ubuntu-latest'
+ 
   devAgentPool: ais-dev-pool
   uatAgentPool: ais-tst-pool
   prdAgentPool: ais-prd-pool
