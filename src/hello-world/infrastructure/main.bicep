@@ -46,42 +46,92 @@ param functionAppSettings array = []
 
 
 
-// Create Storage Account
-module storage 'br:ghcr.io/azure/bicep/modules/storage/account:1.0.3' = {
+@description('Name of the Function App')
+param functionAppName string = 'my-func-app'
+@description('Location for all resources')
+param location string = resourceGroup().location
+// 🔹 1. Storage Account (required for Function App)
+module storage 'br/public:avm/res/storage/storageaccount:0.4.2' = {
  name: 'storageAccount'
  params: {
-   name: 'funcstor${uniqueString(resourceGroup().id)}'
-   location: resourceGroup().location
-   sku: 'Standard_LRS'
+   name: uniqueString(resourceGroup().id, functionAppName)
+   location: location
+   sku: {
+     name: 'Standard_LRS'
+   }
    kind: 'StorageV2'
  }
 }
-// Create App Service Plan
-module appServicePlan 'br:ghcr.io/azure/bicep/modules/appservice/plan:1.0.2' = {
+// 🔹 2. App Service Plan (Y1 = Consumption Plan)
+module appServicePlan 'br/public:avm/res/web/serverfarm:0.4.1' = {
  name: 'functionPlan'
  params: {
-   name: 'func-app-plan'
-   location: resourceGroup().location
+   name: '${functionAppName}-plan'
+   location: location
    sku: {
-     name: 'Y1'  // Y1 = Consumption plan for Function Apps
-     tier: 'Dynamic'
+     name: 'Y1'
+     capicity: 0
    }
  }
 }
-// Deploy Function App
-module functionApp 'br:ghcr.io/azure/bicep/modules/appservice/functionapp:1.0.2' = {
- name: 'functionAppDeploy'
+// 🔹 3. Function App
+module functionApp 'br/public:avm/res/web/sites/functionapp:0.4.2' = {
+ name: 'functionApp'
  params: {
-   name: 'func-ae-ais-${env}-${integrationSuffix}'
-   location: resourceGroup().location
+   name: functionAppName
+   location: location
    serverFarmId: appServicePlan.outputs.resourceId
    storageAccountName: storage.outputs.name
+   storageAccountResourceGroup: resourceGroup().name
+   kind: 'functionapp'
    siteConfig: {
      linuxFxVersion: 'DOTNET|8.0'
    }
-   appSettings: functionAppSettings
-   httpsOnly: true
  }
 }
+
+
+
+
+
+
+
+// // Create Storage Account
+// module storage 'br:ghcr.io/azure/bicep/modules/storage/account:1.0.3' = {
+//  name: 'storageAccount'
+//  params: {
+//    name: 'funcstor${uniqueString(resourceGroup().id)}'
+//    location: resourceGroup().location
+//    sku: 'Standard_LRS'
+//    kind: 'StorageV2'
+//  }
+// }
+// // Create App Service Plan
+// module serverfarm 'br/public:avm/res/web/serverfarm:<0.4.1>' = {
+//  name: 'functionPlan'
+//  params: {
+//    name: 'func-app-plan'
+//    location: resourceGroup().location
+//    sku: {
+//      name: 'Y1'  // Y1 = Consumption plan for Function Apps
+//      tier: 'Dynamic'
+//    }
+//  }
+// }
+// // Deploy Function App
+// module functionApp 'br:ghcr.io/azure/bicep/modules/appservice/functionapp:1.0.2' = {
+//  name: 'functionAppDeploy'
+//  params: {
+//    name: 'myfuncapp${uniqueString(resourceGroup().id)}'
+//    location: resourceGroup().location
+//    serverFarmId: appServicePlan.outputs.resourceId
+//    storageAccountName: storage.outputs.name
+//    siteConfig: {
+//      linuxFxVersion: 'DOTNET|8.0'
+//    }
+//    //appSettings: functionAppSettings
+//    httpsOnly: true
+//  }
+// }
 
 
