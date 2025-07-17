@@ -101,23 +101,23 @@ stages:
           deploy:
             steps:
 
-            - download: current
-              condition: ${{ variables.deployLogicApp }}
-              displayName: Logic App Deployment Package Download
-              artifact: LogicApp
+            # - download: current
+            #   condition: ${{ variables.deployLogicApp }}
+            #   displayName: Logic App Deployment Package Download
+            #   artifact: LogicApp
 
-            - task: AzureFunctionApp@2
-              displayName: 'Deploy logic app workflows'
-              condition: ${{ variables.deployLogicApp }}
-              inputs:
-                azureSubscription: ${{ parameters.serviceConnection }}
-                resourceGroupName: ${{ parameters.resourceGroup }}
-                deployToSlotOrASE: true
-                slotName: production
-                appType: 'functionApp'
-                appName: ${{ parameters.logicAppName }}
-                package: "$(Pipeline.Workspace)/LogicApp/build$(Build.BuildId).zip"
-                deploymentMethod: 'zipDeploy'
+            # - task: AzureFunctionApp@2
+            #   displayName: 'Deploy logic app workflows'
+            #   condition: ${{ variables.deployLogicApp }}
+            #   inputs:
+            #     azureSubscription: ${{ parameters.serviceConnection }}
+            #     resourceGroupName: ${{ parameters.resourceGroup }}
+            #     deployToSlotOrASE: true
+            #     slotName: production
+            #     appType: 'functionApp'
+            #     appName: ${{ parameters.logicAppName }}
+            #     package: "$(Pipeline.Workspace)/LogicApp/build$(Build.BuildId).zip"
+            #     deploymentMethod: 'zipDeploy'
 
             - download: current
               condition: ${{ variables.deployFunctionApp }}
