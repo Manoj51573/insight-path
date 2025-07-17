@@ -1,9 +1,12 @@
 {
   "moduleAliases": {
-    "br": {
-       "avm": "br/public:avm"
-    }
-  },
+ "br": {
+   "avm": {
+     "registry": "mcr.microsoft.com",
+     "repository": "bicep/avm"
+   }
+ }
+},
   "experimentalFeaturesEnabled": {
     "paramsFiles": true
   },
