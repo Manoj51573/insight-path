@@ -1,10 +1,7 @@
 {
   "moduleAliases": {
     "br": {
-      "IntegrationModules": {
-        "registry": "acrsydipplat01.azurecr.io",
-        "modulePath": "bicep/modules/integration"
-      }
+       "avm": "br/public:avm"
     }
   },
   "experimentalFeaturesEnabled": {
