@@ -37,9 +37,8 @@ stages:
       - job: function_app_build
         displayName: Function App Build
         condition: ${{ variables.buildFunctionApps }}
-        # pool:
-        #     vmImage: 'ubuntu-latest'
-        vmImageName: 'ubuntu-latest'
+        pool:
+            vmImage: 'ubuntu-latest'
         steps:
         - script: |
             dotnet restore
