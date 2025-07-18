@@ -93,7 +93,6 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
    storageAccountRequired: true
    configs: [
       {
-        applicationInsightResourceId: '<applicationInsightResourceId>'
         name: 'appsettings'
         properties: {
           FUNCTIONS_WORKER_RUNTIME: 'dotnet-isolated'         
@@ -107,7 +106,10 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
    //storageAccountName: storage.outputs.name
    //storageAccountResourceGroup: resourceGroup().name
    kind: 'functionapp'
-   
+    siteConfig: {
+      alwaysOn: false
+      use32BitWorkerProcess: false
+    }
  }
 }
 
