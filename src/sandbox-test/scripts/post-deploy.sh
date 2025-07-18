@@ -6,7 +6,7 @@ echo ==========
 
 # Get authorisation key for the function app
 functionResourceGroupName="arg-syd-ip-sbx-int01"
-functionAppName="fun-syd-ip-sbx-int01"
+functionAppName="func-ae-ais-dev-helloworld"
 functionName="ValidateEnvironmentDns"
 
 # Get the Azure Function authorization key
