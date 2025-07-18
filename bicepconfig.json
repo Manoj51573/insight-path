@@ -1,12 +1,12 @@
 {
   "moduleAliases": {
- "br": {
-   "avm": {
-     "registry": "mcr.microsoft.com",
-     "repository": "bicep/avm"
-   }
- }
-},
+    "br": {
+      "IntegrationModules": {
+        "registry": "acrsydipplat01.azurecr.io",
+        "modulePath": "bicep/modules/integration"
+      }
+    }
+  },
   "experimentalFeaturesEnabled": {
     "paramsFiles": true
   },
