@@ -62,7 +62,7 @@ param integrationSuffix string
 
 
 param location string = resourceGroup().location
-param functionAppName string = 'func-ae-ais-${env}-${integrationSuffix}'
+param functionAppName string = 'fun-syd-ip-${env}-${integrationSuffix}'
 // Storage Account
 module storageAccount 'br/public:avm/res/storage/storage-account:0.25.0' = {
  name: 'storage'

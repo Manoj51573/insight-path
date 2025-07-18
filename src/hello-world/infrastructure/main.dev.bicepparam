@@ -1,7 +1,7 @@
 using 'main.bicep'
 
-param env = 'dev'
-param integrationSuffix = 'helloworld'
+param env = 'sbx'
+param integrationSuffix = 'int01'
 
 // var keyVaultName = 'kv-ae-ais-dev-nnpbak'
 // var secretNameUsernameSapecc = '${env}-username-sapecc'
