@@ -91,6 +91,9 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
    location: location
    serverFarmResourceId: appServicePlan.outputs.resourceId
    storageAccountRequired: true
+  //  managedIdentities: {
+  //     systemAssigned: true
+  //   }
    configs: [
       {
         name: 'appsettings'
@@ -98,15 +101,13 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
           FUNCTIONS_WORKER_RUNTIME: 'dotnet-isolated'         
           FUNCTIONS_EXTENSION_VERSION: '~4'
           WEBSITE_RUN_FROM_PACKAGE: '1'
+          AzureWebJobsStorage: storageAccount.outputs.primaryConnectionString
         }
       storageAccountResourceId: storageAccount.outputs.resourceId
-      storageAccountUseIdentityAuthentication: true
+      //storageAccountUseIdentityAuthentication: true
       }
     ]
-    
-    managedIdentities: {
-      systemAssigned: true
-    }
+
     
    //storageAccountName: storage.outputs.name
    //storageAccountResourceGroup: resourceGroup().name
