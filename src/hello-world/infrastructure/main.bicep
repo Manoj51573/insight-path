@@ -103,7 +103,11 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
       storageAccountUseIdentityAuthentication: true
       }
     ]
-   
+    
+    managedIdentities: {
+      systemAssigned: true
+    }
+    
    //storageAccountName: storage.outputs.name
    //storageAccountResourceGroup: resourceGroup().name
    kind: 'functionapp'
