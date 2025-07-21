@@ -10,7 +10,7 @@ variables:
 - template: vars/service-connections.yaml
 - template: vars/agent-pools.yaml
 - name: integrationSuffix
-  value: 'int07'
+  value: 'int01'
 - name: integrationPath
   value: $(Build.SourcesDirectory)/src/hello-world
 
