@@ -33,7 +33,7 @@ stages:
       workspaceRoot: $(Build.SourcesDirectory)
       serviceConnection: ${{ variables.sbxServiceConnection }}
       stageName: sbx
-      environmentName: Sandbox
+      environmentName: Dev
       environmentAbbreviation: sbx
       jobTimeOutMinutes: 20
       region: ${{ variables.regionLongName }}
