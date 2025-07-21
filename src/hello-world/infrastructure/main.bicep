@@ -97,6 +97,8 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
         properties: {
           FUNCTIONS_WORKER_RUNTIME: 'dotnet-isolated'         
           FUNCTIONS_EXTENSION_VERSION: '~4'
+          WEBSITE_RUN_FROM_PACKAGE: '1'
+          WEBSITE_CONTENTAZUREFILECONNECTIONSTRING: storageAccount.outputs.primaryConnectionString
         }
       storageAccountResourceId: storageAccount.outputs.resourceId
       storageAccountUseIdentityAuthentication: true
