@@ -37,7 +37,7 @@ stages:
       jobTimeOutMinutes: 20
       resourceGroup: 'arg-syd-ais-dev-$(integrationSuffix)'
       logicAppName: 'lap-syd-ais-dev-$(integrationSuffix)'
-      functionAppName: 'fun-syd-ais-dev-$(integrationSuffix)'
+      functionAppName: '$(functionAppNamePrefix)-dev-$(integrationSuffix)'
       environmentAbbreviation: dev
       region: ${{ variables.regionLongName }}
   
