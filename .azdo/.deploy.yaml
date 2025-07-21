@@ -25,7 +25,8 @@ stages:
 
   - template: templates/stage-deploy.yaml
     parameters:
-      parameterPath: $(infraPath)\parameters.dev.json
+      templatePath: $(integrationPath)/infrastructure/main.bicep
+      parameterPath: $(integrationPath)/infrastructure/main.dev.bicepparam
       dependsOn: 'integration_build'
       condition: succeeded()
       deploymentPool: ${{ variables.devAgentPool }}
