@@ -1,9 +1,12 @@
 pr: none
-trigger:
-  branches:
-    include:
-      - main
-      - feature/*
+trigger: none
+
+# pr: none
+# trigger:
+#   branches:
+#     include:
+#       - main
+#       - feature/*
 
 variables:
 - template: vars/naming-scheme.yaml
