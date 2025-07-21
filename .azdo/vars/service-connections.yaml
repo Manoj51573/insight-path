@@ -1,5 +1,5 @@
 variables:
   sbxServiceConnection: spn-sub-insight-ais-sbx-01
-  devServiceConnection: sp-sub-dfes-ais-dev-01
+  devServiceConnection: spn-sub-insight-ais-sbx-01
   uatServiceConnection: sp-sub-dfes-ais-tst-01
   prnServiceConnection: sp-sub-dfes-ais-prd-01
