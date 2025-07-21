@@ -67,7 +67,7 @@ param functionAppName string = 'fun-syd-ip-${env}-${integrationSuffix}'
 module storageAccount 'br/public:avm/res/storage/storage-account:0.25.0' = {
  name: 'storage'
  params: {
-   name: toLower(uniqueString(resourceGroup().id, functionAppName))
+   name: toLower(uniqueString('${resourceGroup().id}${functionAppName}', functionAppName))
    location: location
    skuName: 'Standard_LRS'
    kind: 'StorageV2'
@@ -91,9 +91,9 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
    location: location
    serverFarmResourceId: appServicePlan.outputs.resourceId
    storageAccountRequired: true
-  //  managedIdentities: {
-  //     systemAssigned: true
-  //   }
+   managedIdentities: {
+      systemAssigned: true
+    }
    configs: [
       {
         name: 'appsettings'
@@ -102,6 +102,8 @@ module functionApp 'br/public:avm/res/web/site:0.16.1' = {
           FUNCTIONS_EXTENSION_VERSION: '~4'
           WEBSITE_RUN_FROM_PACKAGE: '1'
           AzureWebJobsStorage: storageAccount.outputs.primaryConnectionString
+          Functions_WorkerRuntime: 'dotnet-isolated'
+          Functions_WorkerRuntimeVersion: '8.0'
         }
       storageAccountResourceId: storageAccount.outputs.resourceId
       //storageAccountUseIdentityAuthentication: true

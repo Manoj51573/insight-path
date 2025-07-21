@@ -10,9 +10,9 @@ variables:
 - template: vars/service-connections.yaml
 - template: vars/agent-pools.yaml
 - name: integrationSuffix
-  value: '<integration-suffix>'
+  value: 'int07'
 - name: integrationPath
-  value: $(Build.SourcesDirectory)/src/<integration-suffix>
+  value: $(Build.SourcesDirectory)/src/hello-world
 
 stages:
   - template: templates/stage-build.yaml
@@ -37,32 +37,32 @@ stages:
       logicAppName: 'lap-syd-ais-dev-$(integrationSuffix)'
       functionAppName: 'fun-syd-ais-dev-$(integrationSuffix)'
   
-  - template: templates/stage-deploy.yaml
-    parameters:
-      parameterPath: $(infraPath)\parameters.uat.json
-      dependsOn: 'dev'
-      condition: succeeded()
-      deploymentPool: ${{ variables.uatAgentPool }}
-      workspaceRoot: $(Build.SourcesDirectory)
-      serviceConnection: ${{ variables.uatServiceConnection }}
-      stageName: tst
-      jobTimeOutMinutes: 20
-      environmentName: Test
-      resourceGroup: 'arg-syd-ais-uat-$(integrationSuffix)'
-      logicAppName: 'lap-syd-ais-uat-$(integrationSuffix)'
-      functionAppName: 'fun-syd-ais-uat-$(integrationSuffix)'
+  # - template: templates/stage-deploy.yaml
+  #   parameters:
+  #     parameterPath: $(infraPath)\parameters.uat.json
+  #     dependsOn: 'dev'
+  #     condition: succeeded()
+  #     deploymentPool: ${{ variables.uatAgentPool }}
+  #     workspaceRoot: $(Build.SourcesDirectory)
+  #     serviceConnection: ${{ variables.uatServiceConnection }}
+  #     stageName: tst
+  #     jobTimeOutMinutes: 20
+  #     environmentName: Test
+  #     resourceGroup: 'arg-syd-ais-uat-$(integrationSuffix)'
+  #     logicAppName: 'lap-syd-ais-uat-$(integrationSuffix)'
+  #     functionAppName: 'fun-syd-ais-uat-$(integrationSuffix)'
 
-  - template: templates/stage-deploy.yaml
-    parameters:
-      parameterPath: $(infraPath)\parameters.prd.json
-      dependsOn: 'tst'
-      condition: succeeded()
-      deploymentPool: ${{ variables.prdAgentPool }}
-      workspaceRoot: $(Build.SourcesDirectory)
-      serviceConnection: ${{ variables.prdServiceConnection }}
-      stageName: prd
-      environmentName: Production
-      jobTimeOutMinutes: 20
-      resourceGroup: 'arg-syd-ais-prd-$(integrationSuffix)'
-      logicAppName: 'lap-syd-ais-prd-$(integrationSuffix)'
-      functionAppName: 'fun-syd-ais-prd-$(integrationSuffix)'
+  # - template: templates/stage-deploy.yaml
+  #   parameters:
+  #     parameterPath: $(infraPath)\parameters.prd.json
+  #     dependsOn: 'tst'
+  #     condition: succeeded()
+  #     deploymentPool: ${{ variables.prdAgentPool }}
+  #     workspaceRoot: $(Build.SourcesDirectory)
+  #     serviceConnection: ${{ variables.prdServiceConnection }}
+  #     stageName: prd
+  #     environmentName: Production
+  #     jobTimeOutMinutes: 20
+  #     resourceGroup: 'arg-syd-ais-prd-$(integrationSuffix)'
+  #     logicAppName: 'lap-syd-ais-prd-$(integrationSuffix)'
+  #     functionAppName: 'fun-syd-ais-prd-$(integrationSuffix)'
