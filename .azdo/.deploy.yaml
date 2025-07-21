@@ -20,6 +20,7 @@ stages:
       stageName: 'integration_build'
       templatePath: $(integrationPath)/infrastructure
       serviceConnection: ${{ variables.devServiceConnection }}
+      functionAppBuildPath: $(integrationPath)/function/
       logicAppBuildPath: $(integrationPath)/workflow/
 
   - template: templates/stage-deploy.yaml
