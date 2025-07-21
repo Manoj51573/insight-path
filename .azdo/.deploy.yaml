@@ -36,6 +36,8 @@ stages:
       resourceGroup: 'arg-syd-ais-dev-$(integrationSuffix)'
       logicAppName: 'lap-syd-ais-dev-$(integrationSuffix)'
       functionAppName: 'fun-syd-ais-dev-$(integrationSuffix)'
+      environmentAbbreviation: dev
+      region: ${{ variables.regionLongName }}
   
   # - template: templates/stage-deploy.yaml
   #   parameters:
